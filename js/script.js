@@ -134,3 +134,33 @@ const clearAll = () => {
 const deleteLast = () => {
     displayBox.textContent = displayBox.textContent.slice(0, -1);
 };
+
+
+window.addEventListener('keydown', (e) => {
+    const key = e.key;
+
+    switch (key) {
+        case 'Enter':
+            e.preventDefault();
+            calculate();
+            break;
+
+        case 'Backspace':
+            deleteLast();
+            break;
+
+        case 'Escape':
+            clearAll();
+            break;
+
+        case 'Shift':
+            changeTheme();
+            break;
+
+        default:
+            if (/[0-9+\-*/.]/.test(key)) {
+                addInput(key);
+            }
+            break;
+    }
+});
