@@ -46,7 +46,7 @@ const button = [
     { text: "1", onclick: "addInput('1')", class: "" },
     { text: "2", onclick: "addInput('2')", class: "" },
     { text: "3", onclick: "addInput('3')", class: "" },
-    { text: "=", onclick: "addInput('=')", class: "sign tallBth" },
+    { text: "=", onclick: "calculate()", class: "sign tallBth" },
 
     { text: "0", onclick: "addInput('0')", class: "wideBth" },
     { text: ".", onclick: "addInput('.')", class: "." }
@@ -56,9 +56,7 @@ button.forEach((item) => {
     const button = document.createElement('button')
     button.innerHTML = item.text
     button.className = item.class
-    button.addEventListener('click', () => {
-        item.onclick
-    })
+    button.setAttribute('onclick', item.onclick);
     calculateButtons.appendChild(button)
 })
 
@@ -66,3 +64,64 @@ calculator.append(displayField, themeContainer, calculateButtons)
 
 main.appendChild(calculator)
 document.body.appendChild(main)
+
+// changeTheme
+const changeTheme = () => {
+    document.body.classList.toggle("darkMode")
+    if (document.body.classList.contains("darkMode")) {
+        themeText.textContent = "Light mode"
+
+        themeIcon.classList.remove("fa-moon");
+        themeIcon.classList.add("fa-sun");
+    } else {
+        themeText.textContent = "Dark mode"
+
+        themeIcon.classList.remove("fa-sun");
+        themeIcon.classList.add("fa-moon");
+    }
+}
+themeBtn.addEventListener('click',()=>{
+    changeTheme();
+})
+
+const addInput = (val) => {
+    console.log("first")
+    const currentInput = displayBox.textContent;
+    const lastChar = currentInput[currentInput.length - 1];
+    const operators = ['+', '-', '*', '/'];
+
+    if (val === '.') {
+        const parts = currentInput.split(/[\+\-\*\/]/);
+        const currentNumber = parts[parts.length - 1];
+        if (currentNumber.includes('.')) return;
+    }
+
+    if (operators.includes(val)) {
+
+        if (currentInput === "" && val !== '-') return;
+
+        if (operators.includes(lastChar)) {
+            displayBox.textContent = currentInput.slice(0, -1) + val;
+            return;
+        }
+    }
+
+    displayBox.textContent += val;
+};
+
+const calculate = () => {
+    try {
+        let rawValue = displayBox.textContent;
+        let cleanValue = rawValue.replace(/[=,]/g, '');
+        let result = eval(cleanValue);
+
+        const formattedInput = cleanValue.replace(/([\+\-\*\/])/g, '<span class="operator">$1</span>');
+        calculations.innerHTML = formattedInput;
+
+        displayBox.textContent = "=" + result.toLocaleString('en-US', {
+            maximumFractionDigits: 2
+        });
+    } catch (err) {
+        displayBox.textContent = "NaN";
+    }
+};
