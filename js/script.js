@@ -14,5 +14,17 @@ displayBox.id = "inputContainer"
 
 displayField.append(calculations, displayBox)
 
+const themeContainer = document.createElement('div')
+themeContainer.className = "themeContainer"
+
+const themeBtn = document.createElement('button')
+themeBtn.className = "themeBtn"
+themeBtn.id= 'changeThemeBtn'
+themeBtn.innerHTML = `<i id="themeIcon" class="fa-solid fa-moon"></i> <span id="themeText">Dark Mode</span>`;
+
+themeContainer.appendChild(themeBtn)
+
+calculator.append(displayField, themeContainer)
+
 main.appendChild(calculator)
 document.body.appendChild(main)
