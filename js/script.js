@@ -125,3 +125,12 @@ const calculate = () => {
         displayBox.textContent = "NaN";
     }
 };
+
+const clearAll = () => {
+    displayBox.textContent = "";
+    calculations.textContent = "";
+};
+
+const deleteLast = () => {
+    displayBox.textContent = displayBox.textContent.slice(0, -1);
+};
